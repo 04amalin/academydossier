@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Dossier - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app" class="min-h-screen">
+        
+        <div id="login-view" class="flex items-center justify-center min-h-screen bg-sky-500/40">
+            <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-2xl transition duration-300">
+                <div class="text-center">
+                    <img src="image/logo.png" 
+                         alt="Academy Dossier Logo" 
+                         class="mx-auto h-auto w-auto mb-1" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x40/3B82F6/ffffff?text=AD+Logo';">
+                    <h1 class="text-3xl font-extrabold text-gray-800">Welcome To<br>Academy Dossier</h1>
+                    <p class="mt-2 text-sm text-gray-600">Log in to your Study Planner Hub</p>
+                </div>
+                <form id="login-form" class="space-y-4">
+                    <div id="login-error-message" class="text-red-700 text-sm font-medium hidden p-3 bg-red-100 border border-red-300 rounded-lg"></div>
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-inner focus:ring-secondary-accent focus:border-secondary-accent transition duration-150">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-inner focus:ring-secondary-accent focus:border-secondary-accent transition duration-150">
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-md text-sm font-semibold text-white bg-secondary-accent hover:bg-sky-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-accent transition duration-150">
+                        Login - Access Dossier
+                    </button>
+                    <p class="text-center text-xs text-gray-600 mt-4">
+                        Test: Username <code>student</code>, Password <code>12345</code>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const loginErrorMessage = document.getElementById('login-error-message');
+            
+            const VALID_USER = 'student';
+            const VALID_PASS = '12345';
+
+            lucide.createIcons();
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                loginErrorMessage.classList.add('hidden');
+
+                if (username === VALID_USER && password === VALID_PASS) {
+                    localStorage.setItem('isAuthenticated', 'true');
+                    localStorage.setItem('userName', username.toUpperCase());
+                    window.location.href = 'content.html';
+                } else {
+                    loginErrorMessage.textContent = 'Invalid Username or Password.';
+                    loginErrorMessage.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
